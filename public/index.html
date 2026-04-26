@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#4f6ef7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1e293b" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icons/icon-192.png">
+  <title>时间规划</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="header-top">
+      <h1>📅 时间规划</h1>
+    </div>
+    <div class="header-date" id="header-date"></div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-value" id="stat-total">0</div>
+      <div class="stat-label">全部</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value" id="stat-completed">0</div>
+      <div class="stat-label">已完成</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value" id="stat-pending">0</div>
+      <div class="stat-label">进行中</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value" id="stat-overdue">0</div>
+      <div class="stat-label">已逾期</div>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">全部</button>
+    <button class="filter-btn" data-filter="pending" onclick="setFilter('pending')">进行中</button>
+    <button class="filter-btn" data-filter="completed" onclick="setFilter('completed')">已完成</button>
+    <button class="filter-btn" data-filter="overdue" onclick="setFilter('overdue')">已逾期</button>
+  </div>
+
+  <!-- Sort bar -->
+  <div class="sort-bar">
+    <div class="sort-left">
+      <button class="sort-btn active" data-sort="plannedDate" onclick="setSort('plannedDate')">计划时间</button>
+      <button class="sort-btn" data-sort="priority" onclick="setSort('priority')">优先级</button>
+      <button class="sort-btn" data-sort="createdAt" onclick="setSort('createdAt')">创建时间</button>
+    </div>
+    <button class="sort-direction" id="sort-direction" onclick="toggleSortDir()">↑</button>
+  </div>
+
+  <!-- Task list -->
+  <div class="task-list" id="task-list">
+    <div class="empty-state">
+      <div class="empty-state-icon">📋</div>
+      <div class="empty-state-text">加载中...</div>
+    </div>
+  </div>
+
+  <!-- Task form overlay -->
+  <div class="task-form-overlay" id="form-overlay" onclick="hideForm()">
+    <div class="task-form-panel" onclick="event.stopPropagation()">
+      <div class="form-header">
+        <h2 id="form-title">新建任务</h2>
+        <button class="form-close" onclick="hideForm()">✕</button>
+      </div>
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label>任务标题 *</label>
+          <input type="text" id="task-title" placeholder="输入任务名称..." maxlength="100" required>
+        </div>
+        <div class="form-group">
+          <label>任务描述</label>
+          <textarea id="task-desc" placeholder="添加详细描述（可选）" maxlength="500"></textarea>
+        </div>
+        <div class="form-group">
+          <label>优先级</label>
+          <div class="priority-group">
+            <button type="button" class="priority-option" data-value="high" onclick="setPriority('high')">🔴 高</button>
+            <button type="button" class="priority-option active-priority-medium" data-value="medium" onclick="setPriority('medium')">🟡 中</button>
+            <button type="button" class="priority-option" data-value="low" onclick="setPriority('low')">🟢 低</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>计划完成时间</label>
+          <input type="datetime-local" id="task-date">
+        </div>
+        <button type="submit" class="btn btn-primary">保存任务</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FAB -->
+  <button class="fab" onclick="showForm()">＋</button>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
